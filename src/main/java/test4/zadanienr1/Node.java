@@ -1,9 +1,11 @@
 package test4.zadanienr1;
 
-public class Node<E> {
-    E element;
-    Node<E> nastepnyElement;
-    Node(E element) {
+import java.io.Serializable;
+
+public class Node<T> implements Serializable {
+    T element;
+    Node<T> nastepnyElement;
+    Node(T element) {
         this.element = element;
         this.nastepnyElement = null;
     }

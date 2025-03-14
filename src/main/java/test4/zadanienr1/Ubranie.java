@@ -1,6 +1,8 @@
 package test4.zadanienr1;
+import java.io.Serializable;
 
-public class Ubranie implements Comparable<Ubranie>{
+public class Ubranie implements Comparable<Ubranie>, Serializable{
+    private static final long serialVersionUID = 5162710183389028792L;
     private String nazwa;
     private int rozmiar;
     private int cena;

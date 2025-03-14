@@ -1,5 +1,6 @@
 package test4.zadanienr3;
 
+import java.util.Arrays;
 import java.util.List;
 
 public class Main {
@@ -12,15 +13,15 @@ Nastepnie stworz klase MinMaxService ktora bedzie miala statyczna metode MinMax<
   getMax powinny zwraca instancje tego co bedzie na liscie elements, czyli jak przekazemy liste stringow to getMax ma zwraca String,
    getMin tez stringa a jak damy liste osob to ma getMax zwraca osobe, itp itd.
  */
-        List<Integer> listaLiczb = List.of(1, 12, 33, 99, 100, 101);
+        List<Integer> listaLiczb = Arrays.asList(1, 12, 33, 99, 100, 101, 0);
         MinMax<Integer> wynikListyLiczb = MinMaxService.getMinAndMax(listaLiczb);
         System.out.println(wynikListyLiczb);
 
-        List<String> listaOsob = List.of("Radek", "Marek", "Lukasz", "Aleksander", "Iga");
+        List<String> listaOsob = Arrays.asList("Radek", "Marek", "Lukasz", "Aleksander", "Iga", null);
         MinMax<String> wynikListySlow = MinMaxService.getMinAndMax(listaOsob);
         System.out.println(wynikListySlow);
 
-        List<Double> liczbyZmiennoprzecinkowe = List.of(2.25, 33.2, -11.4, 44.21);
+        List<Double> liczbyZmiennoprzecinkowe = Arrays.asList(2.25, 33.2, -11.4, 44.21);
         MinMax<Double> wynikLiczbZmiennoprzecinkowych = MinMaxService.getMinAndMax(liczbyZmiennoprzecinkowe);
         System.out.println(wynikLiczbZmiennoprzecinkowych);
     }

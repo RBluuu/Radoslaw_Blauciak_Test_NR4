@@ -6,16 +6,11 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.NoSuchElementException;
 
-public class Szafa implements Iterable<Ubranie> {
-    private Ubranie ubranie;
-    private Szafa next;
+public class Szafa implements Iterable<Ubranie>, Serializable {
+    private static final long serialVersionUID = 5162710183389028792L;
     private Node<Ubranie> pierwszeUbranie;
     private int wielkosc = 0;
 
-    public Szafa() {
-        this.ubranie = null;
-        this.next = null;
-    }
 
     public void dodajeUbranieDoSzafy(Ubranie... elementGarderoby) {
         for (Ubranie ubranie : elementGarderoby) {
@@ -67,21 +62,21 @@ public class Szafa implements Iterable<Ubranie> {
 
     public void zapiszDoPliku(String nazwaPliku) throws IOException {
         try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(nazwaPliku))) {
-            oos.writeObject(ubranie);
+            oos.writeObject(this);
         }
     }
 
-    public static void wczytajZPliku(String nazwaPliku) throws IOException, ClassNotFoundException {
+    public static Szafa wczytajZPliku(String nazwaPliku) throws IOException, ClassNotFoundException {
         try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(nazwaPliku))) {
-            ois.readObject();
+            return (Szafa) ois.readObject();
         }
     }
 
     @Override
     public String toString() {
         return "Szafa{" +
-                "pierwszeUbranie=" + pierwszeUbranie +
-                ", wielkosc=" + wielkosc +
+                "wielkosc=" + wielkosc +
+                ", ubrania=" + getUbrania() +
                 '}';
     }
 }
